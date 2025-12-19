@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Houston Gym — Hero</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Fonts (Orbitron + Open Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { accent: "#F4173E" },
+          fontFamily: {
+            orbitron: ["Orbitron", "ui-sans-serif", "system-ui"],
+            opensans: ["Open Sans", "ui-sans-serif", "system-ui"],
+          },
+          boxShadow: {
+            soft: "0 18px 60px rgba(0,0,0,.55)",
+          },
+          keyframes: {
+            floaty: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
+            rise: { "0%": { opacity: "0", transform: "translateY(18px)" }, "100%": { opacity: "1", transform: "translateY(0)" } },
+          },
+          animation: {
+            floaty: "floaty 6s ease-in-out infinite",
+            rise: "rise .65s ease-out both",
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* subtle background texture */
+    .noise {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      mix-blend-mode: soft-light;
+      opacity: .45;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-black text-white font-opensans">
+  <!-- Page Background -->
+  <div class="fixed inset-0 -z-10">
+    <div class="absolute inset-0 bg-gradient-to-b from-neutral-950 via-black to-black"></div>
+
+    <!-- soft “wave” lines -->
+    <svg class="absolute inset-0 w-full h-full opacity-[0.20]" viewBox="0 0 1200 700" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="white" stop-opacity=".22"/>
+          <stop offset="65%" stop-color="white" stop-opacity=".03"/>
+          <stop offset="100%" stop-color="white" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="700" fill="url(#g)"/>
+      <g fill="none" stroke="white" stroke-opacity=".18" stroke-width="1.2">
+        <path d="M-50 560 C 200 480, 360 640, 620 560 C 850 488, 980 560, 1250 500" />
+        <path d="M-50 600 C 220 520, 390 690, 650 600 C 890 520, 980 610, 1250 540" />
+        <path d="M-50 640 C 250 560, 420 740, 700 640 C 930 560, 1000 670, 1250 590" />
+      </g>
+    </svg>
+
+    <!-- vignette + noise -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0)_0%,rgba(0,0,0,.35)_55%,rgba(0,0,0,.75)_100%)]"></div>
+    <div class="absolute inset-0 noise"></div>
+  </div>
+
+  <!-- Top Nav -->
+  <header class="w-full">
+    <div class="mx-auto max-w-6xl px-6 pt-6">
+      <div class="flex items-center justify-between">
+        <div class="text-accent font-orbitron font-bold tracking-wide text-2xl">
+          Houston
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="hidden sm:block font-orbitron tracking-wider text-white/90">
+            (123) 456–789
+          </div>
+
+          <button
+            class="grid place-items-center h-11 w-11 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 transition"
+            aria-label="Menu"
+          >
+            <div class="space-y-1">
+              <span class="block h-[2px] w-5 bg-white/90"></span>
+              <span class="block h-[2px] w-5 bg-white/90"></span>
+              <span class="block h-[2px] w-5 bg-white/90"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="mx-auto max-w-[1320px] px-8 pb-16 pt-12">
+
+    <section class="relative overflow-hidden rounded-[36px] border border-white/10 bg-white/5 shadow-soft">
+      <!-- inner gradient -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,.08)_0%,rgba(255,255,255,0)_55%)]"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/25"></div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-10 p-8 sm:p-12">
+        <!-- Left content -->
+        <div class="pt-2">
+          <h1 class="font-orbitron leading-[0.95] tracking-tight">
+            <div class="text-[52px] sm:text-[74px] md:text-[84px] font-extrabold text-white">
+              Unleash Your
+            </div>
+            <div class="text-[52px] sm:text-[74px] md:text-[84px] font-extrabold text-accent">
+              Potential
+            </div>
+          </h1>
+
+          <p class="mt-6 max-w-xl text-white/80 text-base sm:text-lg leading-relaxed">
+            Get Fit, Feel Great. Diverse equipment &amp; supportive community
+            to help you achieve your unique fitness goals.
+          </p>
+
+          <div class="mt-8">
+            <a
+              href="#"
+              class="inline-flex items-center justify-center rounded-2xl bg-accent px-8 py-4 font-orbitron font-semibold tracking-wide text-black hover:brightness-110 transition"
+            >
+              Get membership
+            </a>
+          </div>
+
+          <div class="mt-8 flex items-center gap-3 text-white/70">
+            <div class="font-semibold">4,8</div>
+            <div class="flex gap-1">
+              <span class="text-yellow-400">★</span>
+              <span class="text-yellow-400">★</span>
+              <span class="text-yellow-400">★</span>
+              <span class="text-yellow-400">★</span>
+              <span class="text-yellow-400">★</span>
+            </div>
+            <div class="text-white/50">3.556 Google reviews</div>
+          </div>
+
+          <!-- Stats -->
+          <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Card -->
+            <div class="stat-card rounded-2xl border border-white/10 bg-white/5 px-6 py-6 backdrop-blur-md opacity-0 translate-y-5">
+              <div class="font-orbitron text-3xl sm:text-4xl font-bold tracking-wider">
+                <span class="countup" data-target="70" data-suffix="K+">0</span>
+              </div>
+              <div class="mt-1 text-white/70 font-semibold">Customers</div>
+            </div>
+
+            <div class="stat-card rounded-2xl border border-white/10 bg-white/5 px-6 py-6 backdrop-blur-md opacity-0 translate-y-5">
+              <div class="font-orbitron text-3xl sm:text-4xl font-bold tracking-wider">
+                <span class="countup" data-target="50" data-suffix="+">0</span>
+              </div>
+              <div class="mt-1 text-white/70 font-semibold">Expert Trainers</div>
+            </div>
+
+            <div class="stat-card rounded-2xl border border-white/10 bg-white/5 px-6 py-6 backdrop-blur-md opacity-0 translate-y-5">
+              <div class="font-orbitron text-3xl sm:text-4xl font-bold tracking-wider">
+                <span class="countup" data-target="30" data-suffix="">0</span>
+              </div>
+              <div class="mt-1 text-white/70 font-semibold">Years Experience</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right image -->
+        <div class="relative flex items-center justify-center">
+          <div class="absolute -inset-6 bg-[radial-gradient(circle_at_60%_40%,rgba(244,23,62,.22)_0%,rgba(0,0,0,0)_60%)] blur-2xl"></div>
+
+          <!-- Replace src with your athlete image -->
+          <div class="relative w-full max-w-[520px] aspect-[4/5] rounded-[28px] border border-white/10 bg-black/40 overflow-hidden shadow-soft">
+            <img
+              src="hero.png"
+              alt="Athlete"
+              class="h-full w-full object-cover opacity-90 animate-floaty"
+            />
+            <!-- dark edge fade -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(0,0,0,0)_0%,rgba(0,0,0,.45)_55%,rgba(0,0,0,.80)_100%)]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+<!-- Experts Section (Tailwind CDN) -->
+<section class="mx-auto max-w-[1320px] px-8 py-16">
+  <!-- Title -->
+  <div class="flex items-end gap-3">
+    <h2 class="font-orbitron text-5xl tracking-tight text-white">
+      Our <span class="text-accent">experts</span>
+    </h2>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px]">
+    <!-- Cards grid -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Card 1 -->
+      <a href="#"
+         class="group relative overflow-hidden rounded-[26px] border border-white/10 bg-white/5 shadow-soft">
+        <img
+          src="thomas.png"
+          alt="Thomas Wilson"
+          class="h-[360px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
+        />
+        <!-- overlays -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/0"></div>
+        <div class="absolute inset-0 ring-1 ring-inset ring-white/10"></div>
+
+        <!-- text -->
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+          <div class="font-orbitron text-2xl text-white">Thomas Wilson</div>
+          <div class="mt-1 text-sm font-semibold text-accent">ISSA-Certified Personal Trainer</div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="#"
+         class="group relative overflow-hidden rounded-[26px] border border-white/10 bg-white/5 shadow-soft">
+        <img
+          src="avery.png"
+          alt="Avery Brooks"
+          class="h-[360px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/0"></div>
+        <div class="absolute inset-0 ring-1 ring-inset ring-white/10"></div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+          <div class="font-orbitron text-2xl text-white">Avery Brooks</div>
+          <div class="mt-1 text-sm font-semibold text-accent">ACE-Certified Personal Trainer</div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="#"
+         class="group relative overflow-hidden rounded-[26px] border border-white/10 bg-white/5 shadow-soft">
+        <img
+          src="gio.png"
+          alt="Giovanni Costa"
+          class="h-[360px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/0"></div>
+        <div class="absolute inset-0 ring-1 ring-inset ring-white/10"></div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+          <div class="font-orbitron text-2xl text-white">Giovanni Costa</div>
+          <div class="mt-1 text-sm font-semibold text-accent">ACE-Certified Personal Trainer</div>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="#"
+         class="group relative overflow-hidden rounded-[26px] border border-white/10 bg-white/5 shadow-soft">
+        <img
+          src="Kalinovich.png"
+          alt="Kalinovich"
+          class="h-[360px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/0"></div>
+        <div class="absolute inset-0 ring-1 ring-inset ring-white/10"></div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+          <div class="font-orbitron text-2xl text-white">Kalinovich</div>
+          <div class="mt-1 text-sm font-semibold text-accent">NASM-Certified Personal Trainer</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Right info panel -->
+    <aside class="rounded-[26px] border border-white/10 bg-white/5 p-7 shadow-soft">
+      <p class="text-sm leading-relaxed text-white/75">
+        <span class="font-semibold italic text-accent">Maximize</span>
+        <span class="italic"> each of your time with our experienced experts.</span>
+      </p>
+
+      <p class="mt-5 text-sm leading-relaxed text-white/70">
+        To ensure you receive top-notch fitness guidance, our trainers bring years of
+        experience and certified in:
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 font-orbitron text-sm text-white/90">ISSA</div>
+        <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 font-orbitron text-sm text-white/90">ACE→</div>
+        <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 font-orbitron text-sm text-white/90">NASM</div>
+      </div>
+
+      <a href="#"
+         class="mt-10 inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-accent/70 px-6 py-4 font-orbitron text-sm tracking-wider text-accent hover:bg-accent/10 transition">
+        All trainers <span class="text-xl leading-none">→</span>
+      </a>
+    </aside>
+  </div>
+</section>
+<!-- Elevate your fitness (Tailwind CDN) -->
+<section class="mx-auto max-w-[1320px] px-6 sm:px-8 py-14">
+  <!-- Title -->
+  <h2 class="font-orbitron text-[40px] sm:text-[44px] leading-[1] tracking-tight text-white">
+    Elevate your <span class="text-accent">fitness</span>
+  </h2>
+
+  <!-- Grid -->
+  <div class="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
+    <!-- Row 1 -->
+    <div class="group relative overflow-hidden rounded-[22px] border border-white/10 bg-white/5 shadow-soft">
+      <img
+        class="h-[320px] sm:h-[360px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
+        src="training.png"
+        alt="Training"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-black/0"></div>
+    </div>
+
+    <div class="rounded-[22px] border border-white/10 bg-white/5 shadow-soft p-7 sm:p-10 flex flex-col justify-center min-h-[320px] sm:min-h-[360px]">
+      <h3 class="font-orbitron text-3xl sm:text-[40px] leading-[1.05] tracking-tight text-white">
+        Training &amp; Coaching<br/>Experts
+      </h3>
+      <p class="mt-4 text-white/70 text-sm sm:text-base leading-relaxed max-w-[52ch]">
+        Reach your goals faster. Get personalized training plans &amp; expert guidance from our certified coaches.
+      </p>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="rounded-[22px] border border-white/10 bg-white/5 shadow-soft p-7 sm:p-10 flex flex-col justify-center min-h-[320px] sm:min-h-[360px]">
+      <h3 class="font-orbitron text-3xl sm:text-[40px] leading-[1.05] tracking-tight text-white">
+        Regular &amp; Prenatal<br/>Yoga Classes
+      </h3>
+      <p class="mt-4 text-white/70 text-sm sm:text-base leading-relaxed max-w-[52ch]">
+        Find your zen. All levels welcome, including specialized prenatal yoga classes.
+      </p>
+    </div>
+
+    <div class="group relative overflow-hidden rounded-[22px] border border-white/10 bg-white/5 shadow-soft">
+      <img
+        class="h-[320px] sm:h-[360px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
+        src="yoga.png"
+        alt="Yoga"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/10 to-black/0"></div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="group relative overflow-hidden rounded-[22px] border border-white/10 bg-white/5 shadow-soft">
+      <img
+        class="h-[320px] sm:h-[360px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
+        src="strength.png"
+        alt="Strength training"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/10 to-black/0"></div>
+    </div>
+
+    <div class="rounded-[22px] border border-white/10 bg-white/5 shadow-soft p-7 sm:p-10 flex flex-col justify-center min-h-[320px] sm:min-h-[360px]">
+      <h3 class="font-orbitron text-3xl sm:text-[40px] leading-[1.05] tracking-tight text-white">
+        National Athlete<br/>Training
+      </h3>
+      <p class="mt-4 text-white/70 text-sm sm:text-base leading-relaxed max-w-[52ch]">
+        Train like a champion. Elite programs designed to elevate national-level athletes.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- Everything you need -->
+<section class="relative py-20">
+  <!-- Texture background -->
+  <div
+    class="absolute inset-0 -z-10 bg-black"
+    style="
+      background-image: url('https://cdn.discordapp.com/attachments/1141808272555384964/1451275590555533443/image.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+    ">
+  </div>
+
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/80 via-black/70 to-black/90"></div>
+
+  <div class="mx-auto max-w-[1320px] px-6 sm:px-8">
+    <!-- Title -->
+    <h2 class="font-orbitron text-[42px] sm:text-[48px] tracking-tight text-white">
+      Everything you <span class="text-accent">need</span>
+    </h2>
+
+    <!-- Cards -->
+    <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      
+      <!-- Strength -->
+      <div class="rounded-[26px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+        <i class="ph ph-barbell text-2xl text-white"></i>
+        <h3 class="mt-5 font-orbitron text-xl text-white">Strength equipment</h3>
+        <p class="mt-3 text-sm leading-relaxed text-white/70">
+          Build muscle &amp; sculpt your physique. Free weights, machines &amp; cable equipment included.
+        </p>
+      </div>
+
+      <!-- Cardio -->
+      <div class="rounded-[26px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+        <i class="ph ph-heartbeat text-2xl text-white"></i>
+        <h3 class="mt-5 font-orbitron text-xl text-white">Cardio equipment</h3>
+        <p class="mt-3 text-sm leading-relaxed text-white/70">
+          Burn calories &amp; boost endurance. Treadmills, ellipticals, bikes &amp; more await.
+        </p>
+      </div>
+
+      <!-- Group classes -->
+      <div class="rounded-[26px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+        <i class="ph ph-users-three text-2xl text-white"></i>
+        <h3 class="mt-5 font-orbitron text-xl text-white">Group fitness classes</h3>
+        <p class="mt-3 text-sm leading-relaxed text-white/70">
+          Find your fit, have a blast! Yoga, Zumba, HIIT &amp; more energizing classes.
+        </p>
+      </div>
+
+      <!-- Spa -->
+      <div class="rounded-[26px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+        <i class="ph ph-flower-lotus text-2xl text-white"></i>
+        <h3 class="mt-5 font-orbitron text-xl text-white">Massage &amp; spa</h3>
+        <p class="mt-3 text-sm leading-relaxed text-white/70">
+          Unwind &amp; relax. Luxurious massage &amp; spa services for ultimate recovery.
+        </p>
+      </div>
+
+      <!-- Showers -->
+      <div class="rounded-[26px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+        <i class="ph ph-shower text-2xl text-white"></i>
+        <h3 class="mt-5 font-orbitron text-xl text-white">Showers &amp; sauna</h3>
+        <p class="mt-3 text-sm leading-relaxed text-white/70">
+          Freshen up &amp; recharge. Convenient locker rooms with showers &amp; saunas.
+        </p>
+      </div>
+
+      <!-- Childcare -->
+      <div class="rounded-[26px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+        <i class="ph ph-baby text-2xl text-white"></i>
+        <h3 class="mt-5 font-orbitron text-xl text-white">Childcare</h3>
+        <p class="mt-3 text-sm leading-relaxed text-white/70">
+          Focus on you. Safe &amp; supervised childcare keeps your little ones happy.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- Real results + FAQ (Tailwind CDN) -->
+<section class="mx-auto max-w-[1320px] px-6 sm:px-8 py-16">
+  <!-- Title -->
+  <h2 class="font-orbitron text-[42px] sm:text-[48px] tracking-tight text-white">
+    Real <span class="text-accent">results</span>
+  </h2>
+
+  <!-- Testimonials -->
+  <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <!-- Card -->
+    <div class="rounded-[26px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+      <div class="text-accent font-orbitron text-3xl leading-none">“</div>
+
+      <h3 class="mt-4 font-orbitron text-lg text-white">This gym is a game-changer.</h3>
+      <p class="mt-3 text-sm leading-relaxed text-white/70">
+        Houston gets it. They understand the grind of national-level competition. The coaches are dialed in,
+        pushing me to new limits while keeping my form tight. They even have a dedicated nutritionist who
+        helped me optimize my diet for peak performance.
+      </p>
+
+      <div class="mt-7 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img class="h-10 w-10 rounded-xl object-cover" src="https://i.pravatar.cc/80?img=12" alt="David L" />
+          <div>
+            <div class="text-sm font-semibold text-white">David L.</div>
+            <div class="text-xs text-white/55">Professional Body Builder</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="font-orbitron text-white/90">5,0</div>
+          <div class="text-yellow-400">★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-[26px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+      <div class="text-accent font-orbitron text-3xl leading-none">“</div>
+
+      <h3 class="mt-4 font-orbitron text-lg text-white">Strength equipment</h3>
+      <p class="mt-3 text-sm leading-relaxed text-white/70">
+        As a national-level runner, I needed a gym that could take my training to the next level. Houston's
+        athlete training program is exactly what I was looking for. The coaches are experts, and the facilities
+        are top-notch. I'm seeing incredible improvements in my performance.
+      </p>
+
+      <div class="mt-7 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img class="h-10 w-10 rounded-xl object-cover" src="https://i.pravatar.cc/80?img=32" alt="Maya A" />
+          <div>
+            <div class="text-sm font-semibold text-white">Maya A.</div>
+            <div class="text-xs text-white/55">Professional Runner</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="font-orbitron text-white/90">5,0</div>
+          <div class="text-yellow-400">★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-[26px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+      <div class="text-accent font-orbitron text-3xl leading-none">“</div>
+
+      <h3 class="mt-4 font-orbitron text-lg text-white">Best decision.</h3>
+      <p class="mt-3 text-sm leading-relaxed text-white/70">
+        Joining Houston was the best decision I ever made! I lost 15 pounds and feel stronger than ever.
+        The trainers are amazing — supportive and knowledgeable. They helped me create a workout plan that
+        fits my lifestyle and keeps me motivated.
+      </p>
+
+      <div class="mt-7 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img class="h-10 w-10 rounded-xl object-cover" src="https://i.pravatar.cc/80?img=47" alt="Sarah K" />
+          <div>
+            <div class="text-sm font-semibold text-white">Sarah K.</div>
+            <div class="text-xs text-white/55">Teacher</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="font-orbitron text-white/90">5,0</div>
+          <div class="text-yellow-400">★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="mt-16">
+    <h2 class="font-orbitron text-[44px] tracking-tight text-white">F.A.Q.</h2>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr] items-start">
+      <!-- Left questions -->
+      <div class="space-y-5" id="faqList">
+        <button
+          class="faq-btn w-full rounded-[18px] bg-accent px-7 py-6 text-left font-orbitron text-lg text-white shadow-soft transition"
+          data-answer="We offer a variety of membership options, including month-to-month plans, so you can choose what fits your needs."
+        >
+          Do I need to sign a contract?
+        </button>
+
+        <button
+          class="faq-btn w-full rounded-[18px] bg-white/10 px-7 py-6 text-left font-orbitron text-lg text-white/90 hover:bg-white/15 transition"
+          data-answer="Most group classes run morning and evening, with weekend sessions available. Ask the front desk for the weekly schedule or check the class calendar online."
+        >
+          What are your class schedules like?
+        </button>
+
+        <button
+          class="faq-btn w-full rounded-[18px] bg-white/10 px-7 py-6 text-left font-orbitron text-lg text-white/90 hover:bg-white/15 transition"
+          data-answer="We offer strength + cardio equipment, group classes, showers & sauna, recovery services, and optional childcare depending on your membership."
+        >
+          What amenities does your gym offer?
+        </button>
+
+        <button
+          class="faq-btn w-full rounded-[18px] bg-white/10 px-7 py-6 text-left font-orbitron text-lg text-white/90 hover:bg-white/15 transition"
+          data-answer="Bring comfortable workout clothes, clean sneakers, a water bottle, and a towel. If you want, arrive 10 minutes early for a quick orientation."
+        >
+          What do I need to bring for my first workout?
+        </button>
+      </div>
+
+      <!-- Right answer panel -->
+      <div class="rounded-[18px] bg-white p-8 shadow-soft">
+        <p id="faqAnswer" class="text-sm sm:text-base leading-relaxed text-black/80 font-semibold">
+          We offer a variety of membership options, including month-to-month plans, so you can choose what fits your needs.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // FAQ interaction: click -> button turns red, answer updates
+  const faqButtons = document.querySelectorAll(".faq-btn");
+  const faqAnswer = document.getElementById("faqAnswer");
+
+  function setActive(btn) {
+    faqButtons.forEach(b => {
+      b.classList.remove("bg-accent", "text-white", "shadow-soft");
+      b.classList.add("bg-white/10", "text-white/90");
+    });
+
+    btn.classList.remove("bg-white/10", "text-white/90");
+    btn.classList.add("bg-accent", "text-white", "shadow-soft");
+
+    // answer swap (small fade)
+    faqAnswer.classList.add("opacity-0");
+    setTimeout(() => {
+      faqAnswer.textContent = btn.dataset.answer || "";
+      faqAnswer.classList.remove("opacity-0");
+    }, 120);
+  }
+
+  // init: first is active
+  faqAnswer.classList.add("transition-opacity", "duration-200");
+  faqButtons.forEach(btn => {
+    btn.addEventListener("click", () => setActive(btn));
+  });
+</script>
+<!-- Pricing + Footer (Tailwind CDN) -->
+<section class="relative py-16">
+  <!-- subtle background like your other sections -->
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,.08)_0%,rgba(255,255,255,0)_55%)]"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/85 to-black"></div>
+
+  <div class="mx-auto max-w-[1320px] px-6 sm:px-8">
+    <!-- Heading -->
+    <h2 class="font-orbitron text-[44px] sm:text-[52px] leading-[1] tracking-tight text-white">
+      Achieve your fitness <span class="text-accent">goals</span>
+    </h2>
+    <p class="mt-4 max-w-3xl text-white/75 text-sm sm:text-base">
+      Invest in yourself and take the first step towards a healthier lifestyle at
+      <span class="text-accent">Houston</span>.
+    </p>
+
+    <!-- Pricing cards -->
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <!-- Card 1 -->
+      <div class="rounded-[26px] border border-white/10 bg-white/5 shadow-soft backdrop-blur-md overflow-hidden">
+        <div class="p-8">
+          <h3 class="font-orbitron text-3xl text-white">Monthly membership</h3>
+          <p class="mt-4 text-sm leading-relaxed text-white/70">
+            Perfect for independent exercisers, this membership <span class="font-semibold text-white/85">grants all access</span>
+            to cardio and strength training equipment, locker rooms with showers &amp; saunas, and free Wi-Fi.
+          </p>
+
+          <div class="mt-10">
+            <div class="inline-flex items-end justify-center rounded-2xl bg-accent px-10 py-4 font-orbitron text-black shadow-soft">
+              <span class="text-3xl font-extrabold">$39</span>
+              <span class="ml-1 text-sm font-bold opacity-80">/month</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="rounded-[26px] border border-white/10 bg-white/5 shadow-soft backdrop-blur-md overflow-hidden">
+        <div class="p-8">
+          <h3 class="font-orbitron text-3xl text-white">Group fitness class</h3>
+          <p class="mt-4 text-sm leading-relaxed text-white/70">
+            Take your fitness to the next level with a variety of group fitness classes like Zumba, yoga, or HIIT.
+            This <span class="font-semibold text-white/85">10-class package</span> allows you to explore different formats and find your favorites.
+          </p>
+
+          <div class="mt-10">
+            <div class="inline-flex items-end justify-center rounded-2xl bg-accent px-10 py-4 font-orbitron text-black shadow-soft">
+              <span class="text-3xl font-extrabold">$120</span>
+              <span class="ml-1 text-sm font-bold opacity-80">/3 months</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="rounded-[26px] border border-white/10 bg-white/5 shadow-soft backdrop-blur-md overflow-hidden">
+        <div class="p-8">
+          <h3 class="font-orbitron text-3xl text-white">Personal training</h3>
+          <p class="mt-4 text-sm leading-relaxed text-white/70">
+            Receive personalized attention and guidance with a semi-private training package.
+            Train alongside <span class="font-semibold text-white/85">1-2 other individuals</span> with a certified trainer who will design a program specifically for your goals.
+          </p>
+
+          <div class="mt-10">
+            <div class="inline-flex items-end justify-center rounded-2xl bg-accent px-10 py-4 font-orbitron text-black shadow-soft">
+              <span class="text-3xl font-extrabold">$320</span>
+              <span class="ml-1 text-sm font-bold opacity-80">/month</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer area -->
+    <div class="mt-16 border-t border-white/10 pt-12">
+      <div class="text-accent font-orbitron text-3xl">Houston</div>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- Left: contact -->
+        <div class="rounded-[24px] border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur-md">
+          <div class="font-orbitron text-white text-xl">(123) 456–789</div>
+          <div class="mt-6 text-white/75 font-orbitron text-lg leading-snug">
+            3801 Zenith Lane, Houston, TX<br />
+            77027
+          </div>
+        </div>
+
+        <!-- Middle: links -->
+        <div class="rounded-[24px] bg-accent p-8 shadow-soft">
+          <ul class="space-y-5 font-orbitron text-xl text-white">
+            <li><a class="hover:opacity-90 transition" href="#experts">Our experts</a></li>
+            <li><a class="hover:opacity-90 transition" href="#services">Our services</a></li>
+            <li><a class="hover:opacity-90 transition" href="#faq">FAQ</a></li>
+            <li><a class="hover:opacity-90 transition" href="#contact">Contact us</a></li>
+          </ul>
+        </div>
+
+        <!-- Right: socials -->
+        <div class="rounded-[24px] bg-white p-8 shadow-soft">
+          <ul class="space-y-6 font-orbitron text-xl text-black">
+            <li><a class="hover:opacity-70 transition" href="#">Instagram</a></li>
+            <li><a class="hover:opacity-70 transition" href="#">Twitter</a></li>
+            <li><a class="hover:opacity-70 transition" href="#">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 text-xs text-white/40">
+        © <span id="year"></span> Houston Gym. All rights reserved.
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+  <script>
+    // Stat cards rise-in + fast count-up (only once when visible)
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+    function animateCount(el, target, duration = 650, suffix = "") {
+      const start = performance.now();
+      const isK = target >= 1000; // not used here, but kept if you expand
+      const from = 0;
+
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = easeOutCubic(t);
+        const value = Math.round(from + (target - from) * eased);
+
+        el.textContent = value.toString() + (t === 1 ? suffix : suffix); // keep suffix during animation
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    const cards = document.querySelectorAll(".stat-card");
+    const counters = document.querySelectorAll(".countup");
+
+    let ran = false;
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && !ran) {
+          ran = true;
+
+          // cards rise
+          cards.forEach((card, i) => {
+            setTimeout(() => {
+              card.classList.add("animate-rise");
+              card.classList.remove("opacity-0", "translate-y-5");
+            }, 80 + i * 90);
+          });
+
+          // count up fast
+          counters.forEach((c, i) => {
+            const target = Number(c.dataset.target || "0");
+            const suffix = c.dataset.suffix || "";
+            setTimeout(() => animateCount(c, target, 520, suffix), 140 + i * 120);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    // observe the stats grid (first card is enough)
+    if (cards[0]) io.observe(cards[0]);
+  </script>
+</body>
+</html>
